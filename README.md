@@ -1,14 +1,14 @@
 # SanketSetu
 
-Blind analysis of IQ and WAV radio captures: spectrum, modulation, demodulation, error-correcting codes, interleaving,
-framing and message recovery, with the evidence shown at every step. Smart India Hackathon 2026 prototype.
+Automated model for analysis of .IQ and .wav files along with signal parameter extraction.
+Upload a recording. SanketSetu measures the signal, identifies the modulation, removes the interleaving and error correction, separates header from payload, and recovers the message
 
-New here (human or AI)? Read `PROJECT_HANDOFF.md`. Project status: Phases 1, 2, 3, 4 and 5 (LDPC) done; Phase 2b (Kaggle-trained CNN) done with caveats;
-PPT and demo video are the operator's to finish. **Nothing has been validated on real captures yet.**
+New here (human or AI Agent)? Read `PROJECT_HANDOFF.md`. Project status: Phases 1, 2, 3, 4 and 5 (LDPC) done; Phase 2b (Kaggle-trained CNN) done with caveats;
+PPT and demo video are the operator's to finish. **Nothing has been validated on live real captures yet.**
 
 ## Run it
 ```bash
-cd signal-lab
+cd 6000SIH26147
 python -m venv venv
 # Windows: venv\Scripts\activate        Mac/Linux: source venv/bin/activate
 pip install -r requirements.txt
@@ -19,6 +19,7 @@ uvicorn backend.main:app --reload           # open http://127.0.0.1:8000
 
 ## Deploy (Render + Vercel)
 See `DEPLOY.md`.
+Currently, deployed on render having link: https://sanketsetu-api-pczi.onrender.com/
 
 ## Try it (5 minutes)
 1. Open the app, click **Analyze a capture**.
